@@ -264,7 +264,7 @@ class SuratRequestController extends Controller
             'status' => 'required|in:diproses,selesai,ditolak',
             'catatan_operator' => 'nullable|string',
             'alasan_penolakan' => 'required_if:status,ditolak|nullable|string',
-            'dokumen_final' => 'required_if:status,selesai|nullable|file|mimes:pdf',
+            'dokumen_final' => 'nullable|file|mimes:pdf',
         ]);
 
         $status = $request->status;

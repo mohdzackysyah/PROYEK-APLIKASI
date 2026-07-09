@@ -159,15 +159,16 @@
                             </a>
 
                             <div style="border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 8px;">
-                                <strong style="font-size: 14px; display: block; margin-bottom: 8px;">Unggah Scan Surat Final</strong>
-                                <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">Cetak draf surat, mintakan tanda tangan Kepala Desa & stempel basah, scan lalu unggah versi finalnya di bawah ini untuk menyelesaikannya.</p>
+                                <strong style="font-size: 14px; display: block; margin-bottom: 8px;">Penyelesaian Surat (Fisik / Digital)</strong>
+                                <p style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">Cetak draf surat, mintakan tanda tangan Kepala Desa & stempel basah. Anda dapat mengunggah berkas scan final (opsional) atau langsung klik tombol di bawah jika surat diserahkan secara fisik.</p>
                                 
-                                <form action="{{ route('admin.surat.status', $surat->id) }}" method="POST" enctype="multipart/form-data" data-confirm="Apakah Anda yakin ingin menyelesaikan pengajuan ini dan mempublikasikan surat final ke warga? Pastikan berkas PDF yang Anda unggah adalah surat resmi yang sudah bertanda tangan dan berstempel basah." data-confirm-title="Selesaikan & Publish Surat" data-confirm-type="info">
+                                <form action="{{ route('admin.surat.status', $surat->id) }}" method="POST" enctype="multipart/form-data" data-confirm="Apakah Anda yakin ingin menyelesaikan pengajuan ini? Status pengajuan akan berubah menjadi Selesai. Pengunggahan scan dokumen final bersifat opsional jika diberikan secara fisik." data-confirm-title="Selesaikan Pengajuan Surat" data-confirm-type="info">
                                     @csrf
                                     <input type="hidden" name="status" value="selesai">
                                     
                                     <div class="form-group">
-                                        <input type="file" name="dokumen_final" accept=".pdf" class="form-control" required>
+                                        <label for="dokumen_final" style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 6px;">Unggah Scan PDF (Opsional)</label>
+                                        <input type="file" name="dokumen_final" id="dokumen_final" accept=".pdf" class="form-control">
                                     </div>
                                     
                                     <div class="form-group">
