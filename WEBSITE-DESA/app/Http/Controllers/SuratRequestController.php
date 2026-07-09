@@ -271,7 +271,7 @@ class SuratRequestController extends Controller
         $surat->status = $status;
         $surat->catatan_operator = $request->catatan_operator;
 
-        if ($status === 'diproses') {
+        if ($status === 'diproses' || $status === 'selesai') {
             // Generate nomor surat otomatis jika belum ada
             if (!$surat->nomor_surat) {
                 $count = SuratRequest::whereNotNull('nomor_surat')->count() + 1;
